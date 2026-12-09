@@ -38,18 +38,18 @@
                     </div>
 
                     <!-- Trust Points Bar -->
-                    <div class="grid grid-cols-3 gap-3.5 mt-5 text-center">
-                        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl">
-                            <span class="text-sm font-extrabold text-gray-900 block">Original 100%</span>
-                            <span class="text-xs text-gray-500 mt-0.5">Garansi Resmi</span>
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3.5 mt-4 sm:mt-5 text-center">
+                        <div class="p-2.5 sm:p-3.5 bg-gray-50 border border-gray-200 rounded-xl sm:rounded-2xl">
+                            <span class="text-xs sm:text-sm font-extrabold text-gray-900 block">Original 100%</span>
+                            <span class="text-[11px] sm:text-xs text-gray-500 mt-0.5 block">Garansi Resmi</span>
                         </div>
-                        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl">
-                            <span class="text-sm font-extrabold text-gray-900 block">Bebas Ongkir</span>
-                            <span class="text-xs text-gray-500 mt-0.5">Seluruh Indonesia</span>
+                        <div class="p-2.5 sm:p-3.5 bg-gray-50 border border-gray-200 rounded-xl sm:rounded-2xl">
+                            <span class="text-xs sm:text-sm font-extrabold text-gray-900 block">Bebas Ongkir</span>
+                            <span class="text-[11px] sm:text-xs text-gray-500 mt-0.5 block">Se-Indonesia</span>
                         </div>
-                        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl">
-                            <span class="text-sm font-extrabold text-gray-900 block">30 Hari Retur</span>
-                            <span class="text-xs text-gray-500 mt-0.5">Jika Ada Kendala</span>
+                        <div class="p-2.5 sm:p-3.5 bg-gray-50 border border-gray-200 rounded-xl sm:rounded-2xl">
+                            <span class="text-xs sm:text-sm font-extrabold text-gray-900 block">30 Hari Retur</span>
+                            <span class="text-[11px] sm:text-xs text-gray-500 mt-0.5 block">Jika Kendala</span>
                         </div>
                     </div>
                 </div>

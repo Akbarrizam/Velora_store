@@ -64,21 +64,21 @@
                         x-transition:leave="transition ease-in duration-300 absolute inset-0"
                         x-transition:leave-start="opacity-100"
                         x-transition:leave-end="opacity-0 -translate-x-12"
-                        :class="'w-full h-full p-8 sm:p-14 text-white flex flex-col justify-between bg-gradient-to-r ' + slide.gradient">
+                        :class="'w-full h-full p-6 pb-16 sm:p-12 sm:pb-16 lg:p-14 text-white flex flex-col justify-between bg-gradient-to-r ' + slide.gradient">
                         <div class="relative z-10 max-w-xl">
                             <span
                                 x-text="slide.badge"
-                                class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-white/20 text-white backdrop-blur-md border border-white/25 mb-4 shadow-xs"></span>
+                                class="inline-block px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-white/20 text-white backdrop-blur-md border border-white/25 mb-3 sm:mb-4 shadow-xs"></span>
                             <h1
                                 x-text="slide.title"
-                                class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4 drop-shadow-sm"></h1>
+                                class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight mb-3 sm:mb-4 drop-shadow-sm"></h1>
                             <p
                                 x-text="slide.desc"
-                                class="text-white/90 text-base sm:text-lg mb-8 leading-relaxed max-w-lg"></p>
-                            <div class="flex flex-wrap items-center gap-4">
+                                class="text-white/90 text-sm sm:text-lg mb-6 sm:mb-8 leading-relaxed max-w-lg"></p>
+                            <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                                 <a
                                     :href="slide.link"
-                                    class="px-7 py-3.5 bg-white text-gray-900 hover:bg-indigo-50 active:scale-95 font-black text-base rounded-2xl shadow-md transition-all duration-200 flex items-center gap-2 group">
+                                    class="px-5 py-2.5 sm:px-7 sm:py-3.5 bg-white text-gray-900 hover:bg-indigo-50 active:scale-95 font-black text-sm sm:text-base rounded-xl sm:rounded-2xl shadow-md transition-all duration-200 flex items-center gap-2 group">
                                     <span x-text="slide.cta"></span>
                                     <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -97,27 +97,27 @@
                 </template>
 
                 <!-- Navigation Controls (Prev/Next Arrows) -->
-                <div class="absolute bottom-6 right-6 z-20 flex items-center gap-3">
+                <div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-20 flex items-center gap-2 sm:gap-3">
                     <button
                         @click="prev()"
-                        class="w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-md flex items-center justify-center border border-white/20 active:scale-90 transition-all"
+                        class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-md flex items-center justify-center border border-white/20 active:scale-90 transition-all"
                         title="Slide Sebelumnya">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                         </svg>
                     </button>
                     <button
                         @click="next()"
-                        class="w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-md flex items-center justify-center border border-white/20 active:scale-90 transition-all"
+                        class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-md flex items-center justify-center border border-white/20 active:scale-90 transition-all"
                         title="Slide Selanjutnya">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>
                     </button>
                 </div>
 
                 <!-- Slide Dots Indicators -->
-                <div class="absolute bottom-6 left-8 sm:left-14 z-20 flex items-center gap-2">
+                <div class="absolute bottom-5 left-6 sm:bottom-6 sm:left-14 z-20 flex items-center gap-2">
                     <template x-for="(slide, index) in slides" :key="index">
                         <button
                             @click="activeSlide = index"
@@ -250,18 +250,18 @@
 
         <!-- Product Grid Section -->
         <div id="produk" class="mb-12">
-            <div class="flex items-center justify-between mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-black text-gray-950 tracking-tight">
+                    <h2 class="text-xl sm:text-3xl font-black text-gray-950 tracking-tight">
                         {{ $selectedCategory ? $selectedCategory->name : 'Daftar Produk Terbaru' }}
                     </h2>
-                    <p class="text-sm sm:text-base text-gray-500 mt-1">Pilihan produk berkualitas dengan rating tertinggi</p>
+                    <p class="text-xs sm:text-base text-gray-500 mt-1">Pilihan produk berkualitas dengan rating tertinggi</p>
                 </div>
-                <span class="text-sm font-semibold text-gray-500">Menampilkan {{ $products->count() }} dari {{ $products->total() }} produk</span>
+                <span class="text-xs sm:text-sm font-semibold text-gray-500">Menampilkan {{ $products->count() }} dari {{ $products->total() }} produk</span>
             </div>
 
             @if ($products->count() > 0)
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
                 @foreach ($products as $product)
                 <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group">
                     <!-- Product Image -->
@@ -290,31 +290,31 @@
                 </div>
 
                 <!-- Product Info -->
-                <div class="p-5 flex-1 flex flex-col justify-between">
+                <div class="p-3.5 sm:p-5 flex-1 flex flex-col justify-between">
                     <div>
                         <!-- Category Tag -->
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 block mb-1.5">
+                        <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-indigo-700 block mb-1">
                             {{ $product->category->name ?? 'Produk' }}
                         </span>
 
                         <!-- Product Title -->
-                        <h3 class="font-extrabold text-gray-900 text-base sm:text-lg line-clamp-2 leading-snug group-hover:text-indigo-600 transition">
+                        <h3 class="font-extrabold text-gray-900 text-sm sm:text-lg line-clamp-2 leading-snug group-hover:text-indigo-600 transition">
                             <a href="{{ route('products.show', $product->slug) }}">
                                 {{ $product->name }}
                             </a>
                         </h3>
 
                         <!-- Price -->
-                        <div class="mt-3">
-                            <span class="text-xl sm:text-2xl font-black text-gray-950 block">
+                        <div class="mt-2 sm:mt-3">
+                            <span class="text-base sm:text-2xl font-black text-gray-950 block">
                                 Rp {{ number_format($product->price, 0, ',', '.') }}
                             </span>
                         </div>
 
                         <!-- Location & Rating Mockup -->
-                        <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between text-xs sm:text-sm text-gray-500">
-                            <span class="flex items-center gap-1.5">
-                                <svg class="w-4 h-4 text-amber-400 fill-current" viewBox="0 0 20 20">
+                        <div class="mt-2.5 sm:mt-3 pt-2.5 sm:pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] sm:text-sm text-gray-500">
+                            <span class="flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 fill-current" viewBox="0 0 20 20">
                                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                 </svg>
                                 <span class="font-bold text-gray-800">4.9</span>
@@ -324,7 +324,7 @@
                     </div>
 
                     <!-- Add to Cart Button -->
-                    <div class="mt-4 pt-3">
+                    <div class="mt-3 sm:mt-4 pt-2 sm:pt-3">
                         @if ($product->stock > 0)
                         <form action="{{ route('cart.store') }}" method="POST">
                             @csrf
@@ -332,11 +332,11 @@
                             <input type="hidden" name="quantity" value="1">
                             <button
                                 type="submit"
-                                class="w-full py-2.5 px-4 bg-indigo-50 hover:bg-indigo-600 text-indigo-800 hover:text-white font-extrabold text-sm rounded-xl border border-indigo-200 hover:border-indigo-600 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 shadow-xs">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                class="w-full py-2 px-2.5 sm:py-2.5 sm:px-4 bg-indigo-50 hover:bg-indigo-600 text-indigo-800 hover:text-white font-extrabold text-xs sm:text-sm rounded-xl border border-indigo-200 hover:border-indigo-600 active:scale-95 transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 shadow-xs">
+                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                                 </svg>
-                                <span>+ Tambah ke Keranjang</span>
+                                <span class="truncate">Keranjang</span>
                             </button>
                         </form>
                         @else

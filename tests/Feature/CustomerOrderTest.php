@@ -8,6 +8,8 @@ use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class CustomerOrderTest extends TestCase
@@ -129,5 +131,73 @@ class CustomerOrderTest extends TestCase
         $response->assertSee('Halo, Budi Santoso!');
         $response->assertSee('VEL-20261118-TEST8');
         $response->assertSee('Total Pesanan');
+    }
+
+    public function test_authenticated_customer_can_upload_payment_proof(): void
+    {
+        Storage::fake('public');
+
+        $response = $this->actingAs($this->user)->post(
+            route('orders.upload-proof', $this->order->order_number),
+            ['payment_proof' => UploadedFile::fake()->image('bukti-transfer.jpg')]
+        );
+
+        $response->assertRedirect(route('orders.show', $this->order->order_number));
+        $response->assertSessionHas('proof_success');
+
+        $this->order->refresh();
+        $this->assertNotNull($this->order->payment_proof);
+        $this->assertNotNull($this->order->payment_proof_uploaded_at);
+        Storage::disk('public')->assertExists($this->order->payment_proof);
+    }
+
+    public function test_other_user_cannot_upload_payment_proof_for_another_users_order(): void
+    {
+        Storage::fake('public');
+        $otherUser = User::factory()->create();
+
+        $response = $this->actingAs($otherUser)->post(
+            route('orders.upload-proof', $this->order->order_number),
+            ['payment_proof' => UploadedFile::fake()->image('bukti.jpg')]
+        );
+
+        $response->assertStatus(403);
+    }
+
+    public function test_guest_can_upload_payment_proof_with_matching_email(): void
+    {
+        Storage::fake('public');
+
+        $response = $this->post(
+            route('orders.upload-proof', $this->order->order_number),
+            [
+                'customer_email' => 'budi@example.com',
+                'payment_proof' => UploadedFile::fake()->image('qris-proof.png'),
+            ]
+        );
+
+        $response->assertRedirect(route('orders.track', [
+            'order_number' => $this->order->order_number,
+            'customer_email' => 'budi@example.com',
+        ]));
+
+        $this->order->refresh();
+        $this->assertNotNull($this->order->payment_proof);
+        Storage::disk('public')->assertExists($this->order->payment_proof);
+    }
+
+    public function test_cannot_upload_payment_proof_for_paid_order(): void
+    {
+        Storage::fake('public');
+        $this->order->update(['payment_status' => 'paid']);
+
+        $response = $this->actingAs($this->user)->post(
+            route('orders.upload-proof', $this->order->order_number),
+            ['payment_proof' => UploadedFile::fake()->image('bukti.jpg')]
+        );
+
+        $response->assertSessionHas('error');
+        $this->order->refresh();
+        $this->assertNull($this->order->payment_proof);
     }
 }

@@ -16,7 +16,11 @@ class FinancialStatsWidget extends StatsOverviewWidget
 
     protected function getColumns(): int|array|null
     {
-        return 4;
+        return [
+            'default' => 1,
+            'sm' => 2,
+            'xl' => 4,
+        ];
     }
 
     /**

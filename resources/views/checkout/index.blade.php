@@ -8,11 +8,67 @@
             },
             selectedShipping: '{{ old('shipping_method', 'bebas_ongkir') }}',
             baseSubtotal: {{ $subtotal }},
+            couponInput: '{{ old('coupon_code', '') }}',
+            appliedCouponCode: '',
+            appliedCouponName: '',
+            discountAmount: 0,
+            couponMessage: '',
+            couponError: false,
+            applyingCoupon: false,
             get shippingCost() {
                 return this.shippingCosts[this.selectedShipping] || 0;
             },
             get grandTotal() {
-                return this.baseSubtotal + this.shippingCost;
+                return Math.max(0, this.baseSubtotal + this.shippingCost - this.discountAmount);
+            },
+            async applyCoupon() {
+                const code = this.couponInput.trim();
+                if (!code) {
+                    this.couponError = true;
+                    this.couponMessage = 'Masukkan kode promo terlebih dahulu.';
+                    return;
+                }
+                this.applyingCoupon = true;
+                this.couponError = false;
+                this.couponMessage = '';
+                try {
+                    const response = await fetch('{{ route('checkout.apply-coupon') }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({ code })
+                    });
+                    const data = await response.json();
+                    if (!response.ok || !data.valid) {
+                        this.appliedCouponCode = '';
+                        this.appliedCouponName = '';
+                        this.discountAmount = 0;
+                        this.couponError = true;
+                        this.couponMessage = data.message || 'Kode kupon tidak valid.';
+                    } else {
+                        this.appliedCouponCode = data.code;
+                        this.appliedCouponName = data.name || '';
+                        this.discountAmount = Number(data.discount) || 0;
+                        this.couponError = false;
+                        this.couponMessage = data.message;
+                    }
+                } catch (e) {
+                    this.couponError = true;
+                    this.couponMessage = 'Gagal memeriksa kupon. Silakan coba lagi.';
+                } finally {
+                    this.applyingCoupon = false;
+                }
+            },
+            removeCoupon() {
+                this.couponInput = '';
+                this.appliedCouponCode = '';
+                this.appliedCouponName = '';
+                this.discountAmount = 0;
+                this.couponMessage = '';
+                this.couponError = false;
             },
             formatRupiah(number) {
                 return 'Rp ' + new Intl.NumberFormat('id-ID').format(number);
@@ -405,11 +461,68 @@
                         @endforeach
                     </div>
 
+                    <!-- Coupon / Voucher Input -->
+                    <div class="pt-3 border-t border-gray-200 space-y-2.5">
+                        <input type="hidden" name="coupon_code" :value="appliedCouponCode">
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-gray-700">
+                            Punya Kode Kupon / Promo?
+                        </label>
+
+                        <template x-if="!appliedCouponCode">
+                            <div class="flex items-center gap-2">
+                                <input
+                                    type="text"
+                                    x-model="couponInput"
+                                    @keydown.enter.prevent="applyCoupon()"
+                                    placeholder="Masukkan kode (cth: VELORA10)"
+                                    class="flex-1 min-w-0 px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm uppercase font-bold tracking-wide focus:bg-white focus:outline-none focus:border-indigo-600"
+                                >
+                                <button
+                                    type="button"
+                                    @click="applyCoupon()"
+                                    :disabled="applyingCoupon"
+                                    class="px-4 py-2.5 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 hover:border-indigo-600 font-extrabold text-sm rounded-xl transition shrink-0"
+                                >
+                                    <span x-show="!applyingCoupon">Pakai</span>
+                                    <span x-show="applyingCoupon" x-cloak>...</span>
+                                </button>
+                            </div>
+                        </template>
+
+                        <template x-if="appliedCouponCode">
+                            <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                                <div class="min-w-0">
+                                    <span class="text-xs font-black tracking-wider uppercase block" x-text="appliedCouponCode"></span>
+                                    <span class="text-[11px] text-emerald-700 block truncate" x-text="appliedCouponName"></span>
+                                </div>
+                                <button
+                                    type="button"
+                                    @click="removeCoupon()"
+                                    class="text-xs font-bold text-red-600 hover:text-red-700 bg-white border border-red-200 px-2.5 py-1 rounded-lg shrink-0"
+                                >
+                                    Hapus
+                                </button>
+                            </div>
+                        </template>
+
+                        <p
+                            x-show="couponMessage"
+                            x-cloak
+                            x-text="couponMessage"
+                            :class="couponError ? 'text-red-600' : 'text-emerald-700'"
+                            class="text-xs font-bold"
+                        ></p>
+                    </div>
+
                     <!-- Price Calculations -->
                     <div class="space-y-3 text-sm text-gray-600 pt-3 border-t border-gray-200">
                         <div class="flex justify-between">
                             <span>Subtotal Barang</span>
                             <span class="font-bold text-gray-900">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+                        </div>
+                        <div class="flex justify-between items-center" x-show="discountAmount > 0" x-cloak>
+                            <span class="text-emerald-700 font-semibold">Diskon Kupon</span>
+                            <span class="font-bold text-emerald-700" x-text="'- ' + formatRupiah(discountAmount)"></span>
                         </div>
                         <div class="flex justify-between items-center">
                             <span>Biaya Pengiriman</span>

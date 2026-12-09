@@ -149,37 +149,54 @@
 }
 
 .fi-sidebar-header {
-    padding: 1.15rem 1.35rem !important;
+    padding: 1.25rem 1.35rem !important;
     border-bottom: 1px solid #f1f5f9 !important;
 }
 
+.fi-sidebar-nav-groups {
+    gap: 0.5rem !important;
+}
+
+.fi-sidebar-group-items {
+    gap: 0.45rem !important;
+}
+
 .fi-sidebar-item-btn {
-    border-radius: 0.75rem !important;
-    padding: 0.75rem 1rem !important;
-    gap: 0.85rem !important;
+    border-radius: 0.9rem !important;
+    padding: 0.9rem 1.15rem !important;
+    gap: 0.95rem !important;
     font-weight: 600 !important;
     transition: all 0.2s ease !important;
 }
 
+.fi-sidebar-item-btn:hover {
+    background: #f1f5f9 !important;
+    transform: translateX(3px) !important;
+}
+
 .fi-sidebar-item-label {
-    font-size: 1.05rem !important;
-    line-height: 1.5rem !important;
+    font-size: 1.15rem !important;
+    line-height: 1.65rem !important;
     font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    color: #334155 !important;
 }
 
 .fi-sidebar-item-icon {
-    width: 1.45rem !important;
-    height: 1.45rem !important;
+    width: 1.55rem !important;
+    height: 1.55rem !important;
+    color: #64748b !important;
 }
 
 .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
-    background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%) !important;
-    color: #4f46e5 !important;
-    box-shadow: inset 3.5px 0 0 #4f46e5 !important;
+    background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 18px -4px rgba(79, 70, 229, 0.38) !important;
 }
 
-.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label {
-    color: #4f46e5 !important;
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    color: #ffffff !important;
     font-weight: 700 !important;
 }
 
@@ -206,10 +223,31 @@
 .fi-wi-stats-overview-stat {
     background: #ffffff !important;
     border: 1px solid #e2e8f0 !important;
+    border-top-width: 4px !important;
     border-radius: 1.125rem !important;
     padding: 1.35rem 1.5rem !important;
     box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05) !important;
     transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.fi-wi-stats-overview-stat:nth-child(1) {
+    border-top-color: #10b981 !important;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.04) 0%, #ffffff 35%) !important;
+}
+
+.fi-wi-stats-overview-stat:nth-child(2) {
+    border-top-color: #f43f5e !important;
+    background: linear-gradient(180deg, rgba(244, 63, 94, 0.04) 0%, #ffffff 35%) !important;
+}
+
+.fi-wi-stats-overview-stat:nth-child(3) {
+    border-top-color: #4f46e5 !important;
+    background: linear-gradient(180deg, rgba(79, 70, 229, 0.05) 0%, #ffffff 35%) !important;
+}
+
+.fi-wi-stats-overview-stat:nth-child(4) {
+    border-top-color: #0ea5e9 !important;
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.04) 0%, #ffffff 35%) !important;
 }
 
 .fi-wi-stats-overview-stat:hover {
@@ -298,5 +336,133 @@
     padding: 0.25rem 0.65rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.02em !important;
+}
+
+/* ============================================================
+   FORM INPUTS, LABELS & ACTION BUTTONS (BUAT PESANAN/PRODUK/KATEGORI)
+   ============================================================ */
+
+.fi-breadcrumbs-item-label {
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+}
+
+.fi-fo-field-label-content {
+    font-size: 1rem !important;
+    line-height: 1.5rem !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    margin-bottom: 0.25rem !important;
+}
+
+.fi-input-wrp {
+    border-radius: 0.75rem !important;
+    min-height: 2.95rem !important;
+    border-color: #cbd5e1 !important;
+    background-color: #ffffff !important;
+}
+
+.fi-input-wrp:focus-within {
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
+}
+
+.fi-input,
+.fi-select-input,
+.fi-textarea {
+    font-size: 1rem !important;
+    line-height: 1.5rem !important;
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
+    color: #0f172a !important;
+}
+
+.fi-input-wrp-label,
+.fi-input-wrp-prefix,
+.fi-input-wrp-suffix {
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+}
+
+.fi-fo-field-wrp-helper-text {
+    font-size: 0.875rem !important;
+    line-height: 1.35rem !important;
+    color: #64748b !important;
+    margin-top: 0.35rem !important;
+}
+
+.fi-fo-field-wrp-error-message {
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+}
+
+.fi-section-content {
+    padding: 1.75rem !important;
+}
+
+.fi-form-actions .fi-btn,
+.fi-header-actions .fi-btn {
+    font-size: 0.975rem !important;
+    font-weight: 700 !important;
+    padding: 0.65rem 1.35rem !important;
+    border-radius: 0.75rem !important;
+}
+
+/* Smooth horizontal table scroll on smaller screens */
+.fi-ta-content {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE OVERRIDES (< 640px)
+   ============================================================ */
+@media (max-width: 640px) {
+    .fi-main {
+        padding-inline: 0.75rem !important;
+    }
+
+    .fi-header-heading {
+        font-size: 1.45rem !important;
+        line-height: 1.9rem !important;
+    }
+
+    .fi-wi-stats-overview-stat {
+        padding: 1.05rem 1.15rem !important;
+    }
+
+    .fi-wi-stats-overview-stat-value {
+        font-size: 1.6rem !important;
+        line-height: 2rem !important;
+    }
+
+    .fi-section-content {
+        padding: 1rem !important;
+    }
+
+    .fi-section-header-heading,
+    .fi-ta-header-heading {
+        font-size: 1.1rem !important;
+    }
+
+    .fi-simple-main-ctn {
+        padding: 0.85rem !important;
+    }
+
+    .fi-simple-main {
+        padding: 1.5rem 1.25rem !important;
+        border-radius: 1.25rem !important;
+    }
+
+    .fi-form-actions {
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+    }
+
+    .fi-form-actions .fi-btn,
+    .fi-header-actions .fi-btn {
+        font-size: 0.9rem !important;
+        padding: 0.6rem 1rem !important;
+    }
 }
 </style>

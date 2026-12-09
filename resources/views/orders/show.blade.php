@@ -235,6 +235,100 @@
                                 <p class="text-[11px] text-amber-800 pt-1 border-t border-amber-200">a.n. PT Velora Retail Nusantara</p>
                             </div>
                         @endif
+
+                        @if (session('proof_success'))
+                            <div class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs font-semibold text-emerald-900 flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>{{ session('proof_success') }}</span>
+                            </div>
+                        @endif
+
+                        @if ($order->payment_proof)
+                            <div class="p-4 bg-indigo-50/70 border border-indigo-200 rounded-2xl space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-indigo-950">Bukti Pembayaran Terunggah</span>
+                                    @if ($order->payment_status === 'paid')
+                                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Terverifikasi</span>
+                                    @else
+                                        <span class="text-[11px] font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">Menunggu Verifikasi</span>
+                                    @endif
+                                </div>
+                                <a href="{{ asset('storage/' . $order->payment_proof) }}" target="_blank" class="block rounded-xl overflow-hidden border border-indigo-200 bg-white group">
+                                    <img
+                                        src="{{ asset('storage/' . $order->payment_proof) }}"
+                                        alt="Bukti Pembayaran {{ $order->order_number }}"
+                                        class="w-full max-h-56 object-contain bg-gray-50 group-hover:scale-102 transition-transform duration-200"
+                                    >
+                                </a>
+                                @if ($order->payment_proof_uploaded_at)
+                                    <p class="text-[11px] text-indigo-700">
+                                        Diunggah {{ $order->payment_proof_uploaded_at->format('d M Y, H:i') }} WIB &bull; Klik gambar untuk memperbesar
+                                    </p>
+                                @endif
+                            </div>
+                        @endif
+
+                        @if ($order->payment_status !== 'paid' && $order->status !== 'cancelled')
+                            <form
+                                action="{{ route('orders.upload-proof', $order->order_number) }}"
+                                method="POST"
+                                enctype="multipart/form-data"
+                                x-data="{ previewUrl: null, fileName: '' }"
+                                class="pt-3 border-t border-gray-100 space-y-3"
+                            >
+                                @csrf
+                                @guest
+                                    <input type="hidden" name="customer_email" value="{{ $order->customer_email }}">
+                                @endguest
+
+                                <div>
+                                    <label for="payment_proof" class="block text-xs font-bold text-gray-800 mb-1.5">
+                                        {{ $order->payment_proof ? 'Ganti Bukti Pembayaran' : 'Unggah Bukti Pembayaran (Transfer / QRIS)' }}
+                                    </label>
+                                    <label
+                                        for="payment_proof"
+                                        class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-gray-300 hover:border-indigo-500 rounded-2xl bg-gray-50 hover:bg-indigo-50/40 cursor-pointer transition text-center"
+                                    >
+                                        <svg class="w-7 h-7 text-indigo-500 mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+                                        </svg>
+                                        <span class="text-xs font-bold text-gray-700" x-text="fileName || 'Pilih foto struk / screenshot transfer'"></span>
+                                        <span class="text-[11px] text-gray-400 mt-0.5">JPG, PNG, WEBP (Maks. 3 MB)</span>
+                                        <input
+                                            id="payment_proof"
+                                            type="file"
+                                            name="payment_proof"
+                                            accept="image/jpeg,image/png,image/webp"
+                                            required
+                                            class="hidden"
+                                            @change="
+                                                const file = $event.target.files[0];
+                                                if (file) {
+                                                    fileName = file.name;
+                                                    previewUrl = URL.createObjectURL(file);
+                                                }
+                                            "
+                                        >
+                                    </label>
+                                    @error('payment_proof')
+                                        <p class="text-xs font-bold text-red-600 mt-1.5">{{ $message }}</p>
+                                    @enderror
+                                </div>
+
+                                <div x-show="previewUrl" x-cloak class="rounded-xl overflow-hidden border border-gray-200 bg-gray-50 p-2">
+                                    <img :src="previewUrl" alt="Preview Bukti Bayar" class="w-full max-h-44 object-contain rounded-lg">
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm rounded-2xl shadow-sm transition-all"
+                                >
+                                    {{ $order->payment_proof ? 'Perbarui Bukti Pembayaran' : 'Kirim Bukti Pembayaran' }}
+                                </button>
+                            </form>
+                        @endif
                     </div>
                 </div>
 
@@ -249,6 +343,12 @@
                             <span>Subtotal Produk</span>
                             <span class="font-bold text-gray-900">Rp {{ number_format($order->subtotal, 0, ',', '.') }}</span>
                         </div>
+                        @if ($order->discount_amount > 0)
+                            <div class="flex justify-between text-emerald-700">
+                                <span>Diskon Kupon {{ $order->coupon_code ? "({$order->coupon_code})" : '' }}</span>
+                                <span class="font-bold">- Rp {{ number_format($order->discount_amount, 0, ',', '.') }}</span>
+                            </div>
+                        @endif
                         <div class="flex justify-between">
                             <span>Biaya Kirim</span>
                             <span class="font-bold text-gray-900">Rp {{ number_format($order->shipping_cost, 0, ',', '.') }}</span>

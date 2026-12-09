@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class CustomerOrderController extends Controller
@@ -111,5 +112,61 @@ class CustomerOrderController extends Controller
         }
 
         return view('orders.track');
+    }
+
+    /**
+     * Unggah bukti pembayaran oleh pembeli (baik yang login maupun guest via pelacakan).
+     */
+    public function uploadPaymentProof(Request $request, string $orderNumber): RedirectResponse
+    {
+        $order = Order::where('order_number', $orderNumber)->firstOrFail();
+
+        if (Auth::check()) {
+            if ($order->user_id !== Auth::id() && ! Auth::user()->isAdmin()) {
+                abort(403, 'Anda tidak memiliki hak akses untuk mengunggah bukti pembayaran pesanan ini.');
+            }
+        } else {
+            $email = strtolower(trim((string) $request->input('customer_email', '')));
+            if ($email === '' || $email !== strtolower($order->customer_email)) {
+                abort(403, 'Verifikasi email diperlukan untuk mengunggah bukti pembayaran.');
+            }
+        }
+
+        if ($order->payment_status === 'paid' || $order->status === 'cancelled') {
+            return back()->with('error', 'Bukti pembayaran tidak dapat diunggah untuk pesanan yang sudah lunas atau dibatalkan.');
+        }
+
+        $request->validate([
+            'payment_proof' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+        ], [
+            'payment_proof.required' => 'Silakan pilih foto bukti transfer atau QRIS terlebih dahulu.',
+            'payment_proof.image' => 'File bukti pembayaran harus berupa gambar.',
+            'payment_proof.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
+            'payment_proof.max' => 'Ukuran gambar maksimal adalah 3 MB.',
+        ]);
+
+        if ($order->payment_proof && Storage::disk('public')->exists($order->payment_proof)) {
+            Storage::disk('public')->delete($order->payment_proof);
+        }
+
+        $path = $request->file('payment_proof')->store('payment-proofs', 'public');
+
+        $order->update([
+            'payment_proof' => $path,
+            'payment_proof_uploaded_at' => now(),
+        ]);
+
+        if (Auth::check()) {
+            return redirect()
+                ->route('orders.show', $order->order_number)
+                ->with('proof_success', 'Bukti pembayaran berhasil diunggah! Admin kami akan segera memverifikasi.');
+        }
+
+        return redirect()
+            ->route('orders.track', [
+                'order_number' => $order->order_number,
+                'customer_email' => $order->customer_email,
+            ])
+            ->with('proof_success', 'Bukti pembayaran berhasil diunggah! Admin kami akan segera memverifikasi.');
     }
 }

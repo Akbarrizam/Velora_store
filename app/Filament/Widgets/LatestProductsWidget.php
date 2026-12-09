@@ -14,7 +14,7 @@ use Filament\Widgets\TableWidget;
 
 class LatestProductsWidget extends TableWidget
 {
-    protected static ?int $sort = 3;
+    protected static ?int $sort = 5;
 
     protected int|string|array $columnSpan = 'full';
 
@@ -33,6 +33,7 @@ class LatestProductsWidget extends TableWidget
             ->columns([
                 ImageColumn::make('image')
                     ->label('Foto')
+                    ->disk('public')
                     ->circular(),
 
                 TextColumn::make('name')

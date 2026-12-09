@@ -27,8 +27,12 @@ class Order extends Model
         'shipping_cost',
         'payment_method',
         'payment_status',
+        'payment_proof',
+        'payment_proof_uploaded_at',
         'status',
         'subtotal',
+        'coupon_code',
+        'discount_amount',
         'total_amount',
         'notes',
         'tracking_number',
@@ -42,7 +46,9 @@ class Order extends Model
         return [
             'shipping_cost' => 'integer',
             'subtotal' => 'integer',
+            'discount_amount' => 'integer',
             'total_amount' => 'integer',
+            'payment_proof_uploaded_at' => 'datetime',
         ];
     }
 

@@ -28,12 +28,12 @@
     <!-- Main Navigation Bar -->
     <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-xs backdrop-blur-md bg-white/95 transition-all duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 sm:h-22 gap-4 lg:gap-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4 lg:gap-8">
                 <!-- Brand Logo -->
-                <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0 group">
+                <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
                     <!-- Velora Logo Mark -->
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-700 flex items-center justify-center shadow-md group-hover:scale-105 transition-all duration-300 shrink-0">
-                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-700 flex items-center justify-center shadow-md group-hover:scale-105 transition-all duration-300 shrink-0">
+                        <svg class="w-5 h-5 sm:w-7 sm:h-7" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <!-- V shape -->
                             <path d="M6 6 L14 20 L22 6" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                             <!-- dot accent below V -->
@@ -43,9 +43,9 @@
                     <div>
                         <!-- Velora wordmark: two-tone -->
                         <div class="flex items-baseline leading-none">
-                            <span class="text-2xl sm:text-3xl font-black tracking-tight text-gray-900 group-hover:text-indigo-700 transition">Vel</span><span class="text-2xl sm:text-3xl font-black tracking-tight text-indigo-600">ora</span>
+                            <span class="text-xl sm:text-3xl font-black tracking-tight text-gray-900 group-hover:text-indigo-700 transition">Vel</span><span class="text-xl sm:text-3xl font-black tracking-tight text-indigo-600">ora</span>
                         </div>
-                        <span class="text-[10px] sm:text-xs font-bold tracking-widest text-gray-400 uppercase mt-0.5 block">Temukan Gaya Terbaikmu</span>
+                        <span class="hidden sm:block text-[10px] sm:text-xs font-bold tracking-widest text-gray-400 uppercase mt-0.5">Temukan Gaya Terbaikmu</span>
                     </div>
                 </a>
 
@@ -88,10 +88,10 @@
                 </div>
 
                 <!-- Right Action Bar: Cart & Profile -->
-                <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-4 shrink-0">
                     <!-- Cart Button with Counter -->
-                    <a href="{{ route('cart.index') }}" class="relative p-3 text-gray-700 hover:text-indigo-600 hover:bg-indigo-50/60 rounded-xl transition-all duration-200 flex items-center justify-center group" title="Keranjang Belanja">
-                        <svg class="w-7 h-7 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <a href="{{ route('cart.index') }}" class="relative p-2 sm:p-3 text-gray-700 hover:text-indigo-600 hover:bg-indigo-50/60 rounded-xl transition-all duration-200 flex items-center justify-center group" title="Keranjang Belanja">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
                         </svg>
                         @if (($cartCount ?? 0) > 0)
@@ -166,11 +166,11 @@
                             </div>
                         </div>
                     @else
-                        <div class="flex items-center gap-3">
-                            <a href="{{ route('login') }}" class="px-5 py-2.5 text-base font-bold text-gray-700 hover:text-indigo-600 hover:bg-gray-100 rounded-xl transition">
+                        <div class="flex items-center gap-1.5 sm:gap-3">
+                            <a href="{{ route('login') }}" class="px-3 py-1.5 sm:px-5 sm:py-2.5 text-sm sm:text-base font-bold text-gray-700 hover:text-indigo-600 hover:bg-gray-100 rounded-xl transition">
                                 Masuk
                             </a>
-                            <a href="{{ route('register') }}" class="px-5 py-2.5 text-base font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-xl shadow-sm transition-all duration-200">
+                            <a href="{{ route('register') }}" class="px-3.5 py-1.5 sm:px-5 sm:py-2.5 text-sm sm:text-base font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-xl shadow-sm transition-all duration-200">
                                 Daftar
                             </a>
                         </div>
@@ -291,12 +291,12 @@
         </div>
 
         <!-- Footer Links -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8 md:gap-12">
                 <!-- Col 1: About Velora -->
-                <div>
+                <div class="max-w-md">
                     <!-- Mini Logo in footer -->
-                    <div class="flex items-center gap-2 mb-4">
+                    <div class="flex items-center gap-2 mb-3.5">
                         <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-700 flex items-center justify-center shadow-sm shrink-0">
                             <svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M6 6 L14 20 L22 6" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -305,63 +305,45 @@
                         </div>
                         <span class="font-black text-lg tracking-tight"><span class="text-gray-900">Vel</span><span class="text-indigo-600">ora</span></span>
                     </div>
-                    <p class="text-xs text-gray-600 leading-relaxed mb-4">
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-3">
                         Velora adalah marketplace lokal yang menyediakan kebutuhan elektronik, gadget, dan fashion original dengan pengalaman belanja yang praktis, aman, dan menyenangkan.
                     </p>
-                    <p class="text-xs text-gray-500">Senin - Minggu: 08.00 - 21.00 WIB</p>
+                    <p class="text-xs text-gray-500 font-medium">Senin - Minggu: 08.00 - 21.00 WIB</p>
                 </div>
 
-                <!-- Col 2: Categories -->
-                <div>
-                    <h5 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Kategori Belanja</h5>
-                    <ul class="space-y-2 text-xs text-gray-600">
-                        <li><a href="{{ route('home', ['category' => 'elektronik']) }}" class="hover:text-indigo-600">Elektronik & Komputer</a></li>
-                        <li><a href="{{ route('home', ['category' => 'pakaian-fashion']) }}" class="hover:text-indigo-600">Pakaian & Gaya Hidup</a></li>
-                        <li><a href="{{ route('home', ['category' => 'aksesoris-gadget']) }}" class="hover:text-indigo-600">Aksesoris & Setup Meja</a></li>
-                        <li><a href="{{ route('home') }}" class="hover:text-indigo-600">Semua Kategori Produk</a></li>
-                    </ul>
-                </div>
-
-                <!-- Col 3: Customer Service -->
-                <div>
-                    <h5 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Layanan Pelanggan</h5>
-                    <ul class="space-y-2 text-xs text-gray-600">
-                        <li><a href="{{ route('orders.track') }}" class="font-bold text-indigo-700 hover:text-indigo-900 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-                            <span>Lacak Pesanan Saya</span>
-                        </a></li>
-                        <li><a href="#bantuan" class="hover:text-indigo-600">Pusat Bantuan</a></li>
-                        <li><a href="#cara-beli" class="hover:text-indigo-600">Cara Pembelian</a></li>
-                        <li><a href="#pengembalian" class="hover:text-indigo-600">Kebijakan Pengembalian</a></li>
-                        <li><a href="#ongkir" class="hover:text-indigo-600">Informasi Ongkos Kirim</a></li>
-                        <li><a href="#syarat" class="hover:text-indigo-600">Syarat & Ketentuan</a></li>
-                    </ul>
-                </div>
-
-                <!-- Col 4: Payments & Courier -->
-                <div>
-                    <h5 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Metode Pembayaran</h5>
-                    <div class="flex flex-wrap gap-2 text-xs font-bold text-gray-700 mb-4">
-                        <span class="px-2.5 py-1 bg-gray-100 border border-gray-200 rounded">BCA</span>
-                        <span class="px-2.5 py-1 bg-gray-100 border border-gray-200 rounded">Mandiri</span>
-                        <span class="px-2.5 py-1 bg-gray-100 border border-gray-200 rounded">BNI</span>
-                        <span class="px-2.5 py-1 bg-gray-100 border border-gray-200 rounded">BRI</span>
-                        <span class="px-2.5 py-1 bg-gray-100 border border-gray-200 rounded">QRIS</span>
-                        <span class="px-2.5 py-1 bg-gray-100 border border-gray-200 rounded">GoPay</span>
+                <!-- Right Links Group (Tightly Spaced) -->
+                <div class="grid grid-cols-2 gap-8 sm:gap-14 md:gap-16 shrink-0">
+                    <!-- Col 2: Categories -->
+                    <div>
+                        <h5 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-3.5">Kategori Belanja</h5>
+                        <ul class="space-y-2 text-xs sm:text-sm text-gray-600">
+                            <li><a href="{{ route('home', ['category' => 'elektronik']) }}" class="hover:text-indigo-600 transition">Elektronik & Komputer</a></li>
+                            <li><a href="{{ route('home', ['category' => 'pakaian-fashion']) }}" class="hover:text-indigo-600 transition">Pakaian & Gaya Hidup</a></li>
+                            <li><a href="{{ route('home', ['category' => 'aksesoris-gadget']) }}" class="hover:text-indigo-600 transition">Aksesoris & Setup Meja</a></li>
+                            <li><a href="{{ route('home') }}" class="hover:text-indigo-600 transition">Semua Kategori Produk</a></li>
+                        </ul>
                     </div>
 
-                    <h5 class="text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Jasa Ekspedisi</h5>
-                    <div class="flex flex-wrap gap-2 text-xs font-medium text-gray-600">
-                        <span class="px-2 py-0.5 bg-gray-100 rounded">JNE</span>
-                        <span class="px-2 py-0.5 bg-gray-100 rounded">J&T Express</span>
-                        <span class="px-2 py-0.5 bg-gray-100 rounded">SiCepat</span>
-                        <span class="px-2 py-0.5 bg-gray-100 rounded">AnterAja</span>
+                    <!-- Col 3: Customer Service -->
+                    <div>
+                        <h5 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-3.5">Layanan Pelanggan</h5>
+                        <ul class="space-y-2 text-xs sm:text-sm text-gray-600">
+                            <li><a href="{{ route('orders.track') }}" class="font-bold text-indigo-700 hover:text-indigo-900 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                                <span>Lacak Pesanan Saya</span>
+                            </a></li>
+                            <li><a href="#bantuan" class="hover:text-indigo-600 transition">Pusat Bantuan</a></li>
+                            <li><a href="#cara-beli" class="hover:text-indigo-600 transition">Cara Pembelian</a></li>
+                            <li><a href="#pengembalian" class="hover:text-indigo-600 transition">Kebijakan Pengembalian</a></li>
+                            <li><a href="#ongkir" class="hover:text-indigo-600 transition">Informasi Ongkos Kirim</a></li>
+                            <li><a href="#syarat" class="hover:text-indigo-600 transition">Syarat & Ketentuan</a></li>
+                        </ul>
                     </div>
                 </div>
             </div>
 
             <!-- Bottom Copyright -->
-            <div class="mt-12 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <div class="mt-8 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
                 <p>&copy; {{ date('Y') }} <span class="font-black text-gray-700">Vel<span class="text-indigo-600">ora</span></span>. Hak Cipta Dilindungi.</p>
                 <div class="flex items-center gap-4 text-gray-400">
                     <span>Keamanan Transaksi Terjamin SSL 256-Bit</span>

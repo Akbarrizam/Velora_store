@@ -3,8 +3,12 @@
 namespace Tests\Feature;
 
 use App\Filament\Widgets\FinancialStatsWidget;
+use App\Filament\Widgets\LatestOrdersWidget;
 use App\Filament\Widgets\LatestProductsWidget;
+use App\Filament\Widgets\LowStockAlertWidget;
+use App\Filament\Widgets\OrderSummaryWidget;
 use App\Filament\Widgets\RevenueBarChartWidget;
+use App\Filament\Widgets\VeloraOverviewWidget;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
@@ -21,15 +25,32 @@ class AdminDashboardTest extends TestCase
     {
         $admin = User::factory()->create(['role' => 'admin']);
 
-        $response = $this->actingAs($admin)->get('/admin');
+        $response = $this->actingAs($admin, 'admin')->get('/admin');
 
         $response->assertStatus(200);
         $response->assertSee('--default-theme-mode: light', false);
         $response->assertSee('Velora Admin Portal');
+        $response->assertSeeLivewire(VeloraOverviewWidget::class);
         $response->assertSeeLivewire(FinancialStatsWidget::class);
         $response->assertSeeLivewire(RevenueBarChartWidget::class);
+        $response->assertSeeLivewire(OrderSummaryWidget::class);
+        $response->assertSeeLivewire(LatestOrdersWidget::class);
+        $response->assertSeeLivewire(LowStockAlertWidget::class);
         $response->assertSeeLivewire(LatestProductsWidget::class);
         $response->assertDontSee('FilamentInfoWidget');
+    }
+
+    public function test_customer_session_and_admin_session_do_not_collide(): void
+    {
+        $customer = User::factory()->create(['role' => 'customer']);
+
+        $this->actingAs($customer, 'web')
+            ->get('/admin')
+            ->assertRedirect('/admin/login');
+
+        $this->actingAs($customer, 'web')
+            ->get('/dashboard')
+            ->assertStatus(200);
     }
 
     public function test_financial_stats_widget_calculates_profit_loss_and_net_income(): void
@@ -64,7 +85,7 @@ class AdminDashboardTest extends TestCase
             'total_amount' => 150000,
         ]);
 
-        $this->actingAs($admin);
+        $this->actingAs($admin, 'admin');
 
         Livewire::test(FinancialStatsWidget::class)
             ->assertSee('Rp 500.000')
@@ -75,7 +96,7 @@ class AdminDashboardTest extends TestCase
     public function test_revenue_bar_chart_widget_renders_datasets(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
-        $this->actingAs($admin);
+        $this->actingAs($admin, 'admin');
 
         Livewire::test(RevenueBarChartWidget::class)
             ->assertSee('Statistik Keuangan & Pendapatan Bersih')
@@ -102,11 +123,142 @@ class AdminDashboardTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->actingAs($admin);
+        $this->actingAs($admin, 'admin');
 
         Livewire::test(LatestProductsWidget::class)
             ->assertSee('Histori Barang Baru Ditambahkan')
             ->assertSee('Headphone Wireless Pro')
             ->assertSee('Elektronik');
+    }
+
+    public function test_velora_overview_and_order_summary_widgets_render(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($admin, 'admin');
+
+        Livewire::test(VeloraOverviewWidget::class)
+            ->assertSee('Velora Store Aktif')
+            ->assertSee('Tambah Produk')
+            ->assertSee('Kelola Pesanan');
+
+        Livewire::test(OrderSummaryWidget::class)
+            ->assertSee('Ringkasan Pesanan')
+            ->assertSee('Menunggu Pembayaran')
+            ->assertSee('Buka Manajemen Pesanan');
+    }
+
+    public function test_admin_create_forms_render_with_modern_sections(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin, 'admin')
+            ->get('/admin/orders/create')
+            ->assertStatus(200)
+            ->assertSee('Status Pesanan & Pengiriman')
+            ->assertSee('Informasi Pelanggan & Alamat');
+
+        $this->actingAs($admin, 'admin')
+            ->get('/admin/products/create')
+            ->assertStatus(200)
+            ->assertSee('Informasi Produk')
+            ->assertSee('Harga, Stok & Foto Produk');
+
+        $this->actingAs($admin, 'admin')
+            ->get('/admin/categories/create')
+            ->assertStatus(200)
+            ->assertSee('Detail Kategori');
+    }
+
+    public function test_latest_orders_widget_renders_and_supports_quick_actions(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $order = Order::create([
+            'order_number' => 'ORD-DASH-001',
+            'user_id' => $admin->id,
+            'customer_name' => 'Andi Wijaya',
+            'customer_email' => 'andi@example.com',
+            'customer_phone' => '081299988877',
+            'shipping_address' => 'Jl. Asia Afrika 10',
+            'shipping_city' => 'Bandung',
+            'payment_status' => 'unpaid',
+            'payment_proof' => 'payment-proofs/sample.jpg',
+            'payment_proof_uploaded_at' => now(),
+            'status' => 'pending',
+            'subtotal' => 250000,
+            'total_amount' => 250000,
+        ]);
+
+        $this->actingAs($admin, 'admin');
+
+        Livewire::test(LatestOrdersWidget::class)
+            ->assertSee('Pesanan Terbaru & Aksi Cepat')
+            ->assertSee('ORD-DASH-001')
+            ->assertSee('Andi Wijaya')
+            ->assertTableActionVisible('viewProof', $order)
+            ->callTableAction('markPaid', $order)
+            ->assertHasNoTableActionErrors();
+
+        $order->refresh();
+        $this->assertSame('paid', $order->payment_status);
+        $this->assertSame('processing', $order->status);
+
+        Livewire::test(LatestOrdersWidget::class)
+            ->callTableAction('shipOrder', $order, data: [
+                'tracking_number' => 'VEL-JNE-998877',
+            ])
+            ->assertHasNoTableActionErrors();
+
+        $order->refresh();
+        $this->assertSame('shipped', $order->status);
+        $this->assertSame('VEL-JNE-998877', $order->tracking_number);
+
+        Livewire::test(LatestOrdersWidget::class)
+            ->callTableAction('completeOrder', $order)
+            ->assertHasNoTableActionErrors();
+
+        $order->refresh();
+        $this->assertSame('completed', $order->status);
+    }
+
+    public function test_low_stock_alert_widget_shows_low_stock_products_and_supports_restock(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $category = Category::create([
+            'name' => 'Aksesoris',
+            'slug' => 'aksesoris',
+        ]);
+
+        $lowStockProduct = Product::create([
+            'category_id' => $category->id,
+            'name' => 'Kabel USB-C Braided',
+            'slug' => 'kabel-usb-c-braided',
+            'price' => 75000,
+            'stock' => 2,
+            'is_active' => true,
+        ]);
+
+        Product::create([
+            'category_id' => $category->id,
+            'name' => 'Mousepad XL',
+            'slug' => 'mousepad-xl',
+            'price' => 120000,
+            'stock' => 25,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($admin, 'admin');
+
+        Livewire::test(LowStockAlertWidget::class)
+            ->assertSee('Peringatan Stok Menipis & Habis')
+            ->assertSee('Kabel USB-C Braided')
+            ->assertDontSee('Mousepad XL')
+            ->callTableAction('restock', $lowStockProduct, data: [
+                'add_stock' => 10,
+            ])
+            ->assertHasNoTableActionErrors();
+
+        $lowStockProduct->refresh();
+        $this->assertSame(12, $lowStockProduct->stock);
     }
 }

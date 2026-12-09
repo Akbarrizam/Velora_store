@@ -18,11 +18,13 @@ Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.dest
 
 // Checkout Routes
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+Route::post('/checkout/apply-coupon', [CheckoutController::class, 'applyCoupon'])->name('checkout.apply-coupon');
 Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 Route::get('/checkout/success/{orderNumber}', [CheckoutController::class, 'success'])->name('checkout.success');
 
 // Public Order Tracking (for guests & registered users)
 Route::match(['get', 'post'], '/lacak-pesanan', [CustomerOrderController::class, 'track'])->name('orders.track');
+Route::post('/pesanan/{orderNumber}/bukti-pembayaran', [CustomerOrderController::class, 'uploadPaymentProof'])->name('orders.upload-proof');
 
 Route::get('/dashboard', function () {
     $user = auth()->user();
