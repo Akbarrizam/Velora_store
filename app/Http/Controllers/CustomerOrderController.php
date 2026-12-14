@@ -26,7 +26,11 @@ class CustomerOrderController extends Controller
         $validStatuses = ['pending', 'processing', 'shipped', 'completed', 'cancelled'];
 
         if ($currentStatus && in_array($currentStatus, $validStatuses, true)) {
-            $query->where('status', $currentStatus);
+            if ($currentStatus === 'completed') {
+                $query->whereIn('status', ['completed', 'delivered']);
+            } else {
+                $query->where('status', $currentStatus);
+            }
         }
 
         $search = $request->query('search');
@@ -41,7 +45,7 @@ class CustomerOrderController extends Controller
             'pending' => (clone $baseCountsQuery)->where('status', 'pending')->count(),
             'processing' => (clone $baseCountsQuery)->where('status', 'processing')->count(),
             'shipped' => (clone $baseCountsQuery)->where('status', 'shipped')->count(),
-            'completed' => (clone $baseCountsQuery)->where('status', 'completed')->count(),
+            'completed' => (clone $baseCountsQuery)->whereIn('status', ['completed', 'delivered'])->count(),
             'cancelled' => (clone $baseCountsQuery)->where('status', 'cancelled')->count(),
         ];
 

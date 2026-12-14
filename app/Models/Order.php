@@ -77,7 +77,7 @@ class Order extends Model
             'pending' => 'Menunggu Pembayaran',
             'processing' => 'Sedang Diproses',
             'shipped' => 'Dalam Pengiriman',
-            'completed' => 'Pesanan Selesai',
+            'completed', 'delivered' => 'Pesanan Selesai',
             'cancelled' => 'Dibatalkan',
             default => ucfirst($this->status),
         };

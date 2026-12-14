@@ -40,7 +40,7 @@ class OrdersTable
                         'pending' => 'warning',
                         'processing' => 'info',
                         'shipped' => 'primary',
-                        'delivered' => 'success',
+                        'completed', 'delivered' => 'success',
                         'cancelled' => 'danger',
                         default => 'gray',
                     })
@@ -48,7 +48,7 @@ class OrdersTable
                         'pending' => 'Menunggu Pembayaran',
                         'processing' => 'Diproses',
                         'shipped' => 'Dikirim',
-                        'delivered' => 'Selesai',
+                        'completed', 'delivered' => 'Selesai',
                         'cancelled' => 'Dibatalkan',
                         default => ucfirst($state),
                     }),
@@ -106,7 +106,7 @@ class OrdersTable
                         'pending' => 'Menunggu Pembayaran',
                         'processing' => 'Diproses',
                         'shipped' => 'Dikirim',
-                        'delivered' => 'Selesai',
+                        'completed' => 'Selesai',
                         'cancelled' => 'Dibatalkan',
                     ]),
                 SelectFilter::make('payment_status')

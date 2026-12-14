@@ -34,7 +34,7 @@ class OrderForm
                                 'pending' => 'Menunggu Pembayaran',
                                 'processing' => 'Diproses / Dikemas',
                                 'shipped' => 'Dalam Pengiriman',
-                                'delivered' => 'Terkirim / Selesai',
+                                'completed' => 'Terkirim / Selesai',
                                 'cancelled' => 'Dibatalkan',
                             ])
                             ->default('pending')

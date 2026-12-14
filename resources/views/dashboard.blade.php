@@ -120,7 +120,7 @@
 
                             <div class="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto pt-3 sm:pt-0 border-t sm:border-t-0 border-gray-100">
                                 <div class="text-left sm:text-right">
-                                    <span class="text-xs font-black uppercase tracking-wider block {{ $order->status === 'completed' ? 'text-emerald-600' : ($order->status === 'cancelled' ? 'text-red-600' : 'text-amber-600') }}">
+                                    <span class="text-xs font-black uppercase tracking-wider block {{ in_array($order->status, ['completed', 'delivered'], true) ? 'text-emerald-600' : ($order->status === 'cancelled' ? 'text-red-600' : 'text-amber-600') }}">
                                         {{ $order->status_label }}
                                     </span>
                                     <span class="text-base font-black text-indigo-700 block mt-0.5">

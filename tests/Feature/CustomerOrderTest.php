@@ -200,4 +200,29 @@ class CustomerOrderTest extends TestCase
         $this->order->refresh();
         $this->assertNull($this->order->payment_proof);
     }
+
+    public function test_delivered_order_status_displays_as_completed_for_customer(): void
+    {
+        $this->order->update([
+            'status' => 'delivered',
+            'payment_status' => 'paid',
+        ]);
+
+        $this->actingAs($this->user)
+            ->get(route('orders.index'))
+            ->assertStatus(200)
+            ->assertSee('Selesai')
+            ->assertDontSee('bg-red-100 text-red-900');
+
+        $this->actingAs($this->user)
+            ->get(route('orders.index', ['status' => 'completed']))
+            ->assertStatus(200)
+            ->assertSee($this->order->order_number);
+
+        $this->actingAs($this->user)
+            ->get(route('orders.show', $this->order->order_number))
+            ->assertStatus(200)
+            ->assertSee('Pesanan Selesai')
+            ->assertDontSee('Pesanan Dibatalkan');
+    }
 }

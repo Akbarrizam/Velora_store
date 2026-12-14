@@ -37,7 +37,7 @@
                         <span class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wider bg-indigo-300 text-indigo-950 shadow-xs">
                             Sedang Dalam Pengiriman
                         </span>
-                    @elseif ($order->status === 'completed')
+                    @elseif (in_array($order->status, ['completed', 'delivered'], true))
                         <span class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wider bg-emerald-400 text-emerald-950 shadow-xs">
                             Pesanan Selesai
                         </span>
@@ -70,22 +70,22 @@
                         'paid' => [
                             'label' => 'Pembayaran',
                             'desc' => $order->payment_status === 'paid' ? 'Terverifikasi' : 'Menunggu Bayar',
-                            'active' => $order->payment_status === 'paid' || in_array($order->status, ['processing', 'shipped', 'completed']),
+                            'active' => $order->payment_status === 'paid' || in_array($order->status, ['processing', 'shipped', 'completed', 'delivered']),
                         ],
                         'processing' => [
                             'label' => 'Diproses Penjual',
-                            'desc' => in_array($order->status, ['processing', 'shipped', 'completed']) ? 'Dikemas & Siap Kirim' : 'Menunggu Proses',
-                            'active' => in_array($order->status, ['processing', 'shipped', 'completed']),
+                            'desc' => in_array($order->status, ['processing', 'shipped', 'completed', 'delivered']) ? 'Dikemas & Siap Kirim' : 'Menunggu Proses',
+                            'active' => in_array($order->status, ['processing', 'shipped', 'completed', 'delivered']),
                         ],
                         'shipped' => [
                             'label' => 'Dalam Pengiriman',
-                            'desc' => in_array($order->status, ['shipped', 'completed']) ? ($order->tracking_number ? 'Resi: ' . $order->tracking_number : 'Kurir Berangkat') : 'Menunggu Kurir',
-                            'active' => in_array($order->status, ['shipped', 'completed']),
+                            'desc' => in_array($order->status, ['shipped', 'completed', 'delivered']) ? ($order->tracking_number ? 'Resi: ' . $order->tracking_number : 'Kurir Berangkat') : 'Menunggu Kurir',
+                            'active' => in_array($order->status, ['shipped', 'completed', 'delivered']),
                         ],
                         'completed' => [
                             'label' => 'Pesanan Tiba',
-                            'desc' => $order->status === 'completed' ? 'Diterima Pembeli' : 'Estimasi Sesuai Kurir',
-                            'active' => $order->status === 'completed',
+                            'desc' => in_array($order->status, ['completed', 'delivered'], true) ? 'Diterima Pembeli' : 'Estimasi Sesuai Kurir',
+                            'active' => in_array($order->status, ['completed', 'delivered'], true),
                         ],
                     ];
                 @endphp

@@ -119,7 +119,7 @@
                                     <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-indigo-100 text-indigo-900 border border-indigo-200">
                                         Sedang Dikirim
                                     </span>
-                                @elseif ($order->status === 'completed')
+                                @elseif (in_array($order->status, ['completed', 'delivered'], true))
                                     <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-100 text-emerald-900 border border-emerald-200">
                                         Selesai
                                     </span>
