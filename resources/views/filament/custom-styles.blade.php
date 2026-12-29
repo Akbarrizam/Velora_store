@@ -319,9 +319,23 @@
     color: #64748b !important;
 }
 
-.fi-ta-cell > * {
+.fi-ta-cell > :not(input[type="checkbox"]):not(.fi-checkbox-input) {
     padding-top: 0.85rem !important;
     padding-bottom: 0.85rem !important;
+}
+
+.fi-checkbox-input,
+.fi-ta-table input[type="checkbox"] {
+    width: 1.15rem !important;
+    height: 1.15rem !important;
+    min-width: 1.15rem !important;
+    min-height: 1.15rem !important;
+    padding: 0 !important;
+    border-radius: 0.35rem !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 100% 100% !important;
+    cursor: pointer !important;
 }
 
 .fi-ta-actions .fi-link,
@@ -463,6 +477,29 @@
     .fi-header-actions .fi-btn {
         font-size: 0.9rem !important;
         padding: 0.6rem 1rem !important;
+    }
+
+    .fi-topbar .velora-brand-wrapper > div:first-child {
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 10px !important;
+    }
+
+    .fi-topbar .velora-brand-wrapper span {
+        font-size: 18px !important;
+    }
+
+    .fi-topbar .velora-brand-wrapper > div:last-child > span {
+        font-size: 8.5px !important;
+    }
+
+    .fi-ta-header-toolbar {
+        flex-wrap: wrap !important;
+        gap: 0.65rem !important;
+    }
+
+    .fi-ta-search-field {
+        width: 100% !important;
     }
 }
 </style>

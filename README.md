@@ -1,58 +1,113 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Velora — Temukan Gaya Terbaikmu
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi toko online (*e-commerce*) modern berbasis **Laravel 13** dan **Filament 5** dengan antarmuka responsif (*mobile-friendly*), sistem autentikasi terpisah antara pembeli dan admin, alur checkout lengkap dengan kupon diskon, unggah bukti pembayaran, pelacakan pesanan (*live tracking*), serta dasbor admin analitik.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Teknologi Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Backend:** PHP `^8.3`, Laravel Framework `^13.17`
+- **Admin Panel:** Filament `^5.11` (Tema Terang Kustom + Widget Analitik)
+- **Autentikasi Pembeli:** Laravel Breeze `^2.4` (Guard terpisah: `web` untuk pembeli, `admin` untuk pengelola)
+- **Frontend:** Blade, Tailwind CSS `^4.0`, Alpine.js `^3.4`, Vite `^8.0`
+- **Database:** MySQL (Produksi / Laragon) & SQLite `:memory:` (Pengujian)
+- **Testing & Formatter:** PHPUnit `^12.5`, Laravel Pint `^1.27`
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Fitur Utama
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Halaman Toko & Pembeli (*Storefront*)
+- **Katalog Produk Responsif:** Grid 2-kolom di perangkat mobile dan 4-kolom di desktop, dilengkapi *hero carousel*, pencarian, filter kategori, dan halaman detail produk.
+- **Keranjang Belanja:** Tambah, ubah jumlah, dan hapus item keranjang untuk pengguna login maupun tamu (*guest*).
+- **Checkout & Kupon Diskon:** Pemilihan metode pengiriman (*Bebas Ongkir*, *SiCepat Kilat*, *JNE Reguler*), metode pembayaran (*Transfer Bank Manual*, *QRIS*, *COD*), serta input kode promo dengan validasi *real-time* (persentase atau nominal rupiah).
+- **Pembayaran & Unggah Bukti Bayar:** Pembeli dapat mengunggah foto bukti transfer/QRIS (dengan *live preview*) langsung pada halaman rincian pesanan maupun melalui pelacakan tamu.
+- **Riwayat & Pelacakan Pesanan:** Dashboard pembeli (`/dashboard`), daftar pesanan dengan filter status (`/pesanan`), serta pelacakan publik menggunakan nomor pesanan dan email (`/lacak-pesanan`).
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Panel Admin (`/admin`)
+- **Sesi Terpisah:** Menggunakan auth guard `admin` sehingga sesi admin dan pembeli tidak saling menimpa di browser yang sama.
+- **Dasbor Analitik Modern (Tema Terang & Mobile-Friendly):**
+  - **Banner Sambutan & Aksi Cepat:** Informasi pesanan menunggu proses beserta pintasan tambah produk dan kelola pesanan.
+  - **Kartu Statistik Keuangan (KPI):** Menampilkan **Keuntungan**, **Kerugian**, **Pendapatan Tahun Ini (Bersih)**, dan **Produk Aktif**.
+  - **Grafik Batang Keuangan:** Perbandingan bulanan (Jan–Des) untuk Keuntungan, Kerugian, dan Pendapatan Bersih lengkap dengan filter tahun.
+  - **Ringkasan Status Pesanan:** Persentase dan *progress bar* untuk setiap tahap pesanan.
+  - **Pesanan Terbaru & Aksi Cepat:** Preview bukti pembayaran (*modal image*), tombol *Tandai Lunas*, *Input Resi*, dan *Selesai* langsung dari dasbor.
+  - **Peringatan Stok Menipis & Habis:** Mendeteksi produk dengan stok $\le 5$ pcs lengkap dengan tombol cepat *Tambah Stok* (*restock*).
+  - **Histori Barang Baru Ditambahkan:** Daftar produk terbaru yang masuk ke katalog.
+- **Manajemen Data (CRUD):** Kelola **Pesanan**, **Produk**, **Kategori**, dan **Kupon Diskon** (kode promo, nilai diskon, minimal belanja, kuota pemakaian, serta masa berlaku).
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Panduan Instalasi Lokal
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. **Clone repository & masuk ke direktori proyek:**
+   ```bash
+   git clone <url-repository-anda> toko-online
+   cd toko-online
+   ```
 
+2. **Install dependensi PHP & JavaScript:**
+   ```bash
+   composer install
+   npm install
+   ```
+
+3. **Salin file konfigurasi `.env` dan buat *application key*:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan konfigurasi database MySQL pada file `.env` (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`).
+
+4. **Jalankan migrasi, seeder, dan *storage link*:**
+   ```bash
+   php artisan migrate --seed
+   php artisan storage:link
+   ```
+
+5. **Build aset frontend:**
+   ```bash
+   npm run build
+   ```
+
+6. **Jalankan server lokal:**
+   ```bash
+   php artisan serve
+   ```
+   Akses aplikasi di `http://127.0.0.1:8000`.
+
+---
+
+## Rute & Akses Utama
+
+| Halaman | URL | Keterangan |
+|---|---|---|
+| Beranda Toko | `/` | Katalog produk, pencarian, dan kategori |
+| Keranjang & Checkout | `/cart`, `/checkout` | Keranjang belanja dan pemakaian kupon |
+| Lacak Pesanan Publik | `/lacak-pesanan` | Pelacakan pesanan tamu dengan nomor order & email |
+| Login & Dashboard Pembeli | `/login`, `/dashboard`, `/pesanan` | Akun pembeli dan riwayat transaksi |
+| Panel Admin | `/admin` (`/admin/login`) | Pengelolaan toko, pesanan, kupon, dan statistik |
+
+**Kredensial Admin Default (Seeder):**
+- **Email:** `admin@toko.com`
+- **Password:** `password`
+
+---
+
+## Pengujian & Kualitas Kode
+
+Jalankan seluruh pengujian otomatis (*feature & unit tests*):
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test --compact
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Jalankan pemeriksaan format kode PHP dengan Laravel Pint:
+```bash
+vendor/bin/pint
+```
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Lisensi
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Proyek ini menggunakan lisensi [MIT](https://opensource.org/licenses/MIT).

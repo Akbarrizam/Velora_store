@@ -90,7 +90,9 @@ class CouponForm
                         TextInput::make('used_count')
                             ->label('Sudah Dipakai')
                             ->numeric()
+                            ->minValue(0)
                             ->default(0)
+                            ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0))
                             ->disabled(fn (?Coupon $record): bool => $record === null)
                             ->dehydrated(fn (?Coupon $record): bool => $record !== null),
 

@@ -2,12 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\Coupons\Pages\EditCoupon;
 use App\Models\CartItem;
 use App\Models\Category;
 use App\Models\Coupon;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class CouponCheckoutTest extends TestCase
@@ -55,6 +57,37 @@ class CouponCheckoutTest extends TestCase
             ->get('/admin/coupons/create')
             ->assertStatus(200)
             ->assertSee('Detail Kode Promo');
+    }
+
+    public function test_admin_can_edit_coupon_without_used_count_null_error(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $coupon = Coupon::create([
+            'code' => 'EDIT30',
+            'type' => 'percentage',
+            'value' => 10,
+            'min_purchase' => 0,
+            'used_count' => 0,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($admin, 'admin');
+
+        Livewire::test(EditCoupon::class, [
+            'record' => $coupon->getRouteKey(),
+        ])
+            ->fillForm([
+                'value' => 30,
+                'max_discount' => 600000,
+                'usage_limit' => 1,
+                'used_count' => null,
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $coupon->refresh();
+        $this->assertSame(30, $coupon->value);
+        $this->assertSame(0, $coupon->used_count);
     }
 
     public function test_customer_can_apply_percentage_coupon_and_checkout(): void

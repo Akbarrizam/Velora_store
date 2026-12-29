@@ -1,5 +1,5 @@
 <div style="display: flex; flex-direction: column; gap: 1rem;">
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.875rem; padding: 0.9rem 1rem; font-size: 0.875rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.875rem; padding: 0.9rem 1rem; font-size: 0.875rem;">
         <div>
             <span style="color: #64748b; display: block; font-size: 0.75rem;">No. Pesanan</span>
             <strong style="color: #0f172a;">{{ $order->order_number }}</strong>
